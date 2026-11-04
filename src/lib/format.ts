@@ -20,7 +20,7 @@ export const num = (v: number) => numberFormat.format(v);
  * Retorna NaN para texto vazio ou inválido.
  */
 export function parseDecimal(raw: string): number {
-  let s = raw.trim().replace(/[\s\u00a0]/g, "");
+  let s = raw.trim().replace(/[\s ]/g, "");
   if (s === "") return NaN;
   const lastComma = s.lastIndexOf(",");
   const lastDot = s.lastIndexOf(".");
