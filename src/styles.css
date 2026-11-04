@@ -13,7 +13,6 @@
   --amber-bg: #fbeed6;
   --error: #b3261e;
   --error-bg: #fbe9e7;
-  /* frações, do grosso ao fino */
   --f-gravel: #6a4b35;
   --f-coarse: #a2744a;
   --f-medium: #c9a36a;
@@ -81,7 +80,6 @@ button {
   font-size: 12px;
 }
 
-/* topo */
 .topbar {
   display: flex;
   align-items: center;
@@ -185,7 +183,6 @@ h3 {
   margin: 0 0 8px;
 }
 
-/* massas */
 .mass-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -232,7 +229,6 @@ input[aria-invalid="true"] {
   color: var(--error);
 }
 
-/* peneiras */
 .sieves {
   margin-top: 26px;
 }
@@ -289,8 +285,6 @@ input[aria-invalid="true"] {
   margin: 0 0 6px;
 }
 
-/* coesão */
-/* ações */
 .error {
   color: var(--error);
   font-size: 13px;
@@ -338,7 +332,6 @@ input[aria-invalid="true"] {
   margin-top: 22px;
 }
 
-/* resultado */
 .result-col {
   position: sticky;
   top: 16px;
@@ -474,7 +467,6 @@ input[aria-invalid="true"] {
   background: var(--f-silt);
 }
 
-/* curva */
 .chart {
   margin: 0;
 }
@@ -573,7 +565,6 @@ input[aria-invalid="true"] {
   color: var(--muted);
 }
 
-/* diálogo */
 .dialog {
   max-width: 640px;
   width: calc(100% - 32px);
