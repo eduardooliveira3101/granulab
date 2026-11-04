@@ -4,8 +4,6 @@ import { num, parseDecimal } from "./format";
 /** Tolerância de pesagem (g) para somas e comparações de massa. */
 export const MASS_TOLERANCE = 0.01;
 
-export type Cohesion = "no" | "yes" | "unknown";
-
 export interface RawInput {
   total: string;
   partial: string;
@@ -200,38 +198,20 @@ export interface Screening {
 }
 
 /**
- * Triagem preliminar do próximo ensaio pelo critério do laboratório:
- * finos ≤ 12% e material não coesivo → candidato a índices de vazios máximo e mínimo.
+ * Triagem preliminar do próximo ensaio pelo critério do laboratório, só pelo teor de finos:
+ * finos ≤ 12% → candidato a índices de vazios máximo e mínimo; acima → compactação.
+ * A ausência de coesão não é medida pelo peneiramento e fica como condição a confirmar.
  */
-export function screen(fines: number, cohesion: Cohesion): Screening {
+export function screen(fines: number): Screening {
   if (fines > FINES_LIMIT)
     return {
       tone: "amber",
       title: "Encaminhar para avaliação da compactação",
       detail: `O passante na nº 200 supera o limite de ${FINES_LIMIT}% usado nesta triagem para índices de vazios. Confirme a norma do ensaio e a especificação da obra com o responsável técnico.`,
     };
-  if (cohesion === "yes")
-    return {
-      tone: "amber",
-      title: "Avaliar compactação",
-      detail:
-        "Os finos estão dentro do limite, mas foi informado comportamento coesivo. Índices de vazios máximo e mínimo se aplicam a solos não coesivos. Confirme o ensaio aplicável com o responsável técnico.",
-    };
-  if (cohesion === "unknown")
-    return {
-      tone: "amber",
-      title: "Confirmar o comportamento do solo",
-      detail: `Os finos estão dentro do limite de ${FINES_LIMIT}%, mas a granulometria não confirma ausência de coesão. Verifique a caracterização antes de escolher entre índices de vazios e compactação.`,
-    };
   return {
     tone: "green",
     title: "Candidato a índices de vazios máximo e mínimo",
-    detail: `Passante na nº 200 de até ${FINES_LIMIT}% e material não coesivo confirmado. Verifique ainda a dimensão máxima, o método, o molde, o equipamento e a especificação da obra. Esta triagem não libera a execução.`,
+    detail: `Passante na nº 200 de até ${FINES_LIMIT}%. Antes de executar, confirme que o material é não coesivo e verifique a dimensão máxima, o método, o molde, o equipamento e a especificação da obra. Esta triagem não libera a execução.`,
   };
 }
-
-export const COHESION_LABEL: Record<Cohesion, string> = {
-  no: "Não coesivo (confirmado)",
-  yes: "Coesivo",
-  unknown: "Não confirmado",
-};

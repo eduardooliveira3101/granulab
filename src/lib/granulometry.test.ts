@@ -103,22 +103,21 @@ describe("diâmetros", () => {
 });
 
 describe("screen", () => {
-  it("acima de 12% vai para compactação, independente da coesão", () => {
-    expect(screen(12.01, "no").title).toMatch(/compactação/);
+  it("acima de 12% vai para compactação", () => {
+    expect(screen(12.01).title).toMatch(/compactação/);
+    expect(screen(12.01).tone).toBe("amber");
   });
-  it("até 12% e não coesivo é candidato a índices de vazios", () => {
-    expect(screen(12, "no").tone).toBe("green");
-  });
-  it("coesão informada ou não confirmada não libera índices de vazios", () => {
-    expect(screen(5, "yes").tone).toBe("amber");
-    expect(screen(5, "unknown").tone).toBe("amber");
+  it("até 12% é candidato a índices de vazios, com lembrete de confirmar a coesão", () => {
+    const s = screen(12);
+    expect(s.tone).toBe("green");
+    expect(s.detail).toMatch(/não coesivo/);
   });
 });
 
 describe("relatório", () => {
   it("usa números em pt-BR e não cita marca", () => {
     const a = ok(example);
-    const t = buildReport(a, "no", screen(a.fines, "no"), new Date(2026, 10, 4, 10, 0));
+    const t = buildReport(a, screen(a.fines), new Date(2026, 10, 4, 10, 0));
     expect(t).toContain("Nº 200 (0,075 mm)");
     expect(t).toContain("2 ½″ (63,5 mm)");
     expect(t).not.toMatch(/0\.075/);

@@ -1,13 +1,13 @@
 import { SIEVES, FINES_LIMIT } from "./sieves";
 import { num, pct } from "./format";
-import { COHESION_LABEL, type Analysis, type Cohesion, type Screening } from "./granulometry";
+import type { Analysis, Screening } from "./granulometry";
 
 const fmtD = (d: number | null) => (d === null ? "não determinável" : `${num(round(d, 3))} mm`);
 const fmtC = (c: number | null) => (c === null ? "não determinável" : num(round(c, 2)));
 const round = (v: number, n: number) => Math.round(v * 10 ** n) / 10 ** n;
 
 /** Resumo em texto puro, com números em pt-BR. */
-export function buildReport(a: Analysis, cohesion: Cohesion, s: Screening, date = new Date()): string {
+export function buildReport(a: Analysis, s: Screening, date = new Date()): string {
   const when = date.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
   const lines = [
     "GRANULAB — TRIAGEM GRANULOMÉTRICA",
@@ -16,7 +16,6 @@ export function buildReport(a: Analysis, cohesion: Cohesion, s: Screening, date 
     s.title.toUpperCase(),
     s.detail,
     "",
-    `Comportamento do solo: ${COHESION_LABEL[cohesion]}`,
     `Passante na nº 200: ${pct(a.fines)}% (limite da triagem: ${FINES_LIMIT}%)`,
     "",
     "MASSAS SECAS",

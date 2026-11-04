@@ -1,6 +1,6 @@
 # Granulab
 
-Triagem granulométrica de solos no navegador. A partir das massas secas e dos retidos parciais por peneira, o app calcula a curva granulométrica, a composição por frações e os diâmetros característicos, e indica o próximo ensaio pelo teor de finos e pelo comportamento do solo.
+Triagem granulométrica de solos no navegador. A partir das massas secas e dos retidos parciais por peneira, o app calcula a curva granulométrica, a composição por frações e os diâmetros característicos, e indica o próximo ensaio pelo teor de finos.
 
 Feito para uso em campo e em laboratório: funciona no celular, em modo claro e escuro, e nenhum dado sai do navegador.
 
@@ -10,7 +10,7 @@ Feito para uso em campo e em laboratório: funciona no celular, em modo claro e 
 - **Composição** em pedregulho, areia grossa, média e fina, e silte + argila.
 - **Curva granulométrica** em escala logarítmica, com as faixas das frações e o limite de finos.
 - **D10, D30, D60, Cu e Cc** por interpolação logarítmica entre peneiras.
-- **Triagem** do próximo ensaio: finos ≤ 12% e solo não coesivo confirmado indicam índices de vazios máximo e mínimo; acima de 12% ou com coesão, avaliar compactação.
+- **Triagem** do próximo ensaio: finos ≤ 12% indicam índices de vazios máximo e mínimo (confirmando que o solo é não coesivo); acima de 12%, avaliar compactação.
 - **Validação explicada:** o app aponta a peneira com problema e diz por quê (soma acima da amostra, porção fina maior que o passante na nº 10, campo vazio).
 - **Números em pt-BR:** aceita vírgula ou ponto decimal e separador de milhar (“1.234,5”, “2.000”).
 - **Resumo em .txt** para anexar ao registro do ensaio.

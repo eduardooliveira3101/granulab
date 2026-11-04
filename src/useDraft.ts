@@ -1,19 +1,16 @@
 import { useEffect, useState } from "react";
-import type { Cohesion } from "./lib/granulometry";
 import { SIEVES } from "./lib/sieves";
 
 export interface Draft {
   total: string;
   partial: string;
   retained: string[];
-  cohesion: Cohesion;
 }
 
 export const emptyDraft = (): Draft => ({
   total: "",
   partial: "",
   retained: SIEVES.map(() => ""),
-  cohesion: "unknown",
 });
 
 const KEY = "granulab:draft:v2";
@@ -28,7 +25,6 @@ function load(): Draft {
       total: typeof d.total === "string" ? d.total : "",
       partial: typeof d.partial === "string" ? d.partial : "",
       retained: base.retained.map((_, i) => (typeof d.retained?.[i] === "string" ? d.retained[i] : "")),
-      cohesion: d.cohesion === "yes" || d.cohesion === "no" ? d.cohesion : "unknown",
     };
   } catch {
     return emptyDraft();

@@ -32,15 +32,12 @@ export function TechnicalDialog({ open, onClose }: { open: boolean; onClose: () 
 
       <h3>Critério da triagem</h3>
       <ul>
-        <li>
-          Até {FINES_LIMIT}% passante em 0,075 mm <b>e</b> material não coesivo confirmado: candidato a índices de vazios
-          máximo e mínimo.
-        </li>
-        <li>Acima de {FINES_LIMIT}%, ou com comportamento coesivo: avaliar compactação com o responsável técnico.</li>
-        <li>Finos dentro do limite, mas coesão não confirmada: confirmar a caracterização antes de escolher o ensaio.</li>
+        <li>Até {FINES_LIMIT}% passante em 0,075 mm: candidato a índices de vazios máximo e mínimo.</li>
+        <li>Acima de {FINES_LIMIT}%: avaliar compactação com o responsável técnico.</li>
       </ul>
       <p>
-        O limite de {FINES_LIMIT}% vem do critério do laboratório, com base na norma de índices de vazios. Os textos
+        Índices de vazios se aplicam a solos não coesivos, e o peneiramento não mede coesão: confirme esse
+        comportamento antes de executar o ensaio. O limite de {FINES_LIMIT}% vem do critério do laboratório, com base na norma de índices de vazios. Os textos
         integrais da ABNT NBR 16840 e 16843 não foram validados nesta versão. Confira também a edição aplicável das
         normas, a dimensão máxima, as restrições de cada método, o equipamento e a especificação da obra. O app não aprova
         ensaio nem emite laudo.

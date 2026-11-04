@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { COHESION_LABEL, type Analysis, type Cohesion, type Screening } from "../lib/granulometry";
+import type { Analysis, Screening } from "../lib/granulometry";
 import { num, pct } from "../lib/format";
 import { FINES_LIMIT } from "../lib/sieves";
 import { GradingChart } from "./GradingChart";
@@ -7,7 +7,6 @@ import { GradingChart } from "./GradingChart";
 interface Props {
   analysis: Analysis | null;
   screening: Screening | null;
-  cohesion: Cohesion;
   onDownload: () => void;
   onShowRules: () => void;
 }
@@ -18,7 +17,7 @@ const mm = (d: number | null) => (d === null ? "—" : num(Math.round(d * 1000) 
 const coef = (c: number | null) => (c === null ? "—" : num(Math.round(c * 100) / 100));
 
 export const ResultPanel = forwardRef<HTMLElement, Props>(function ResultPanel(
-  { analysis, screening, cohesion, onDownload, onShowRules },
+  { analysis, screening, onDownload, onShowRules },
   ref,
 ) {
   return (
@@ -29,7 +28,7 @@ export const ResultPanel = forwardRef<HTMLElement, Props>(function ResultPanel(
           <div className="empty">
             <h2 id="result-title">Aguardando os retidos</h2>
             <p className="muted">
-              Preencha as massas, os retidos parciais e o comportamento do solo. O resultado aparece aqui com a curva e a
+              Preencha as massas e os retidos parciais. O resultado aparece aqui com a curva e a
               composição.
             </p>
           </div>
@@ -39,7 +38,6 @@ export const ResultPanel = forwardRef<HTMLElement, Props>(function ResultPanel(
               <span className="pill">{screening.tone === "green" ? "Indicação" : "Atenção"}</span>
               <h2 id="result-title">{screening.title}</h2>
               <p>{screening.detail}</p>
-              <p className="verdict-meta">Comportamento do solo: {COHESION_LABEL[cohesion]}</p>
             </div>
 
             <div className="metrics">

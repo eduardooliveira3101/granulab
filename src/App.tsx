@@ -1,10 +1,9 @@
 import { useMemo, useRef, useState } from "react";
-import { analyze, screen, type Analysis, type Cohesion, type FieldError, type FieldKey } from "./lib/granulometry";
+import { analyze, screen, type Analysis, type FieldError, type FieldKey } from "./lib/granulometry";
 import { buildReport } from "./lib/report";
 import { emptyDraft, useDraft } from "./useDraft";
 import { MassFields } from "./components/MassFields";
 import { SieveTable } from "./components/SieveTable";
-import { CohesionField } from "./components/CohesionField";
 import { ResultPanel } from "./components/ResultPanel";
 import { TechnicalDialog } from "./components/TechnicalDialog";
 
@@ -28,8 +27,7 @@ export function App() {
     return map;
   }, [errors]);
 
-  // Cálculo pronto vale só para as massas atuais; a coesão atualiza a triagem na hora.
-  const screening = analysis ? screen(analysis.fines, draft.cohesion) : null;
+  const screening = analysis ? screen(analysis.fines) : null;
 
   function invalidate() {
     setAnalysis(null);
@@ -79,7 +77,7 @@ export function App() {
 
   function download() {
     if (!analysis || !screening) return;
-    const text = buildReport(analysis, draft.cohesion, screening);
+    const text = buildReport(analysis, screening);
     const url = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/plain;charset=utf-8" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: "granulab-triagem.txt" });
     a.click();
@@ -112,7 +110,7 @@ export function App() {
           <h1>Triagem granulométrica de solos</h1>
           <p className="lead">
             Informe as massas secas e os retidos parciais. O app calcula a curva, a composição e indica o próximo ensaio
-            pelo teor de finos e pelo comportamento do solo. Tudo roda no seu navegador.
+            pelo teor de finos. Tudo roda no seu navegador.
           </p>
         </section>
 
@@ -136,8 +134,6 @@ export function App() {
               onSubmit={check}
             />
 
-            <CohesionField value={draft.cohesion} onChange={(c: Cohesion) => setDraft((d) => ({ ...d, cohesion: c }))} />
-
             <div className="error" role="alert">
               {formError}
             </div>
@@ -158,7 +154,6 @@ export function App() {
             ref={resultRef}
             analysis={analysis}
             screening={screening}
-            cohesion={draft.cohesion}
             onDownload={download}
             onShowRules={() => setShowRules(true)}
           />
