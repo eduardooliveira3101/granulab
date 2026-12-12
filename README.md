@@ -19,31 +19,3 @@ Feito para uso em campo e em laboratório: funciona no celular, em modo claro e 
 ## Base técnica
 
 A DNIT 459/2025–ME orienta a análise granulométrica, mas não estabelece sozinha uma escolha binária entre ensaios. O limite de 12% de finos é um critério de laboratório. O app é uma triagem preliminar: não aprova ensaio nem emite laudo.
-
-## Stack
-
-React 18, TypeScript e Vite. Testes com Vitest. Sem backend.
-
-```
-src/
-  lib/            regras de cálculo, sem dependência de interface
-    sieves.ts       série de peneiras e limite de finos
-    granulometry.ts validação, passantes, composição, diâmetros e triagem
-    format.ts       leitura e formatação de números em pt-BR
-    report.ts       resumo em texto
-  components/     interface em React
-  App.tsx         estado da tela
-```
-
-## Rodar
-
-```bash
-npm install
-npm run dev     # desenvolvimento
-npm test        # testes do motor de cálculo
-npm run build   # build de produção em dist/
-```
-
-## Publicar
-
-No Vercel, importe o repositório com o framework **Vite**. O `vercel.json` já define `npm run build` e a saída `dist`.
